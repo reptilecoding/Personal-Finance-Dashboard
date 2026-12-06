@@ -34,6 +34,9 @@ import RecentTransactions from './pages/RecentTransactions.jsx';
 import Analytics from './pages/Analytics.jsx';
 import PaymentT from './pages/Cards.jsx';
 import Actions from './pages/Transactions.jsx';
+import Profile from './pages/Profile.jsx';
+import Search from './pages/Search.jsx';
+import Notifications from './pages/Notifications.jsx';
 
 const transactions = [
   {
@@ -111,52 +114,9 @@ const dataByPeriod = {
     savingstarget: "50",
   },
 };
-
-function App() {
-  return (
-    <div className='min-h-screen bg-gray-950'>
-      {/* FIXED SIDEBAR */}
-      <nav className='fixed top-0 left-0 h-[375px] w-[250px] bg-[#0D0D1C] overflow-y-auto'>
-        <div className='p-7 flex items-center gap-2'>
-          <Link to='/'><img src={vault} alt="Vault" className='size-12 bg-[#0D0D1C]' /></Link>
-          <h1 className='text-white font-bold text-xl'>Vault</h1>
-        </div>
-
-        <div className='flex flex-col gap-4 pl-7'>
-          <h2 className='text-[#B8B8B8] text-xs font-semibold tracking-wider mb-1 pl-2'>OVERVIEW</h2>
-          <div className='flex items-center gap-3'>
-            <img src={dash} alt="" className='size-7 bg-[#0D0D1C] rounded-md border border-white bg-white' />
-            <NavLink to='/' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Dashboard</NavLink>
-          </div>
-          <div className='flex items-center gap-3'>
-            <img src={analyze} alt="" className='size-7 bg-[#0D0D1C] rounded-md border border-white bg-white' />
-            <NavLink to='/Analytics' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Analytics</NavLink>
-          </div>
-          <div className='flex items-center gap-3'>
-            <img src={card} alt="" className='size-7 rounded-md border border-white bg-white' />
-            <NavLink to='/PaymentT' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Cards</NavLink>
-          </div>
-          <div>
-            
-          </div>
-          <div>
-            <h5 className='text-[#B8B8B8] text-xs tracking-wider font-semibold mb-5 pt-4'>FINANCE</h5>
-            <div className='flex items-center gap-3'>
-              <img src={darrow} alt="" className='bg-[#0D0D1C] bg-white size-7 rounded-md border border-white' />
-              <NavLink to='/Actions' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Transactions</NavLink>
-              <span className='ml-5 inline-flex items-center justify-center bg-[#FF486B] text-white text-xs font-medium px-2.5 py-0.5 rounded-full'>
-                0
-              </span>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* MAIN AREA (STARTS RIGHT AT THE SIDEBAR'S EDGE) */}
-      <div className='ml-[250px]'>
-        {/* TOP NAVIGATION BAR */}
-        
-        <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800'>
+function Dashboard(){
+  return(<>
+  <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800'>
           <div>
             <h3 className='text-white font-bold'>Good morning, User</h3>
           </div>
@@ -167,26 +127,17 @@ function App() {
             <NavLink to="/OneYear" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1Y</NavLink>
           </div>
           <div className='flex items-center gap-4'>
-            <img src={searchicon} alt="Search " className='size-8 bg-[#111124] rounded-xl' />
-            <img src={noti} alt="Notifications" className='size-8 bg-[#111124] rounded-xl' />
-            <img src={prof} alt="Profile" className='size-10 bg-[#111124] rounded-full' />
+            <Link to='Search'> <img src={searchicon} alt="Search " className='size-8 bg-[#111124] rounded-xl' /></Link>
+           <Link to='Notifications'>  <img src={noti} alt="Notifications" className='size-8 bg-[#111124] rounded-xl' /></Link>
+            <Link to='Profile'><img src={prof} alt="Profile" className='size-10 bg-[#111124] rounded-full' /></Link>
           </div>
         </header>
+  </>);
+}
 
-        {/* PAGE CONTENT */}
-        <main className='p-5'>
-          <Routes>
-            <Route path="/" element={<Week {...dataByPeriod.week} />} />
-            <Route path="/week" element={<Week {...dataByPeriod.week}/>} />
-            <Route path="/OneMonth" element={<OneMonth {...dataByPeriod.onemonth}/>} />
-            <Route path="/ThreeMonth" element={<ThreeMonth {...dataByPeriod.threemonth}/>} />
-            <Route path="/OneYear" element={<OneYear {...dataByPeriod.oneyear}/>} />
-            <Route path="/Analytics" element={<Analytics />} />
-            <Route path="/PaymentT" element={<PaymentT />} />
-            <Route path="/Actions" element={<Actions />} />
-          </Routes>
-          
-          <div className='flex pt-5 gap-4'>
+function DashboardPage(){
+  return(<>
+     <div className='flex pt-5 gap-4'>
             <div className='bg-[#0D0D1C] w-[900px] h-[400px]  rounded-xl'>
               <div >
               <h5 className='text-white font-bold pl-5 pt-5 text-xl'>Cash Flow Overview</h5>
@@ -205,8 +156,8 @@ function App() {
               <Pie />
             </div>
           </div>
-          
-          {/*Under The Charts*/}
+
+           {/*Under The Charts*/}
         <div className='flex gap-9 mt-6'>
           <div className='bg-[#0D0D1C] w-[600px] h-[450px] rounded-xl'>
   <div className='flex items-center justify-between pl-5 pr-5 mt-5'>
@@ -279,6 +230,71 @@ function App() {
           </div>
           </div>
          </div>
+          
+  </>);
+}
+
+function App() {
+  return (
+    <div className='min-h-screen bg-gray-950'>
+      {/* FIXED SIDEBAR */}
+      <nav className='fixed top-0 left-0 h-[375px] w-[250px] bg-[#0D0D1C] overflow-y-auto'>
+        <div className='p-7 flex items-center gap-2'>
+          <Link to='/'><img src={vault} alt="Vault" className='size-12 bg-[#0D0D1C]' /></Link>
+          <h1 className='text-white font-bold text-xl'>Vault</h1>
+        </div>
+
+        <div className='flex flex-col gap-4 pl-7'>
+          <h2 className='text-[#B8B8B8] text-xs font-semibold tracking-wider mb-1 pl-2'>OVERVIEW</h2>
+          <div className='flex items-center gap-3'>
+            <img src={dash} alt="" className='size-7 bg-[#0D0D1C] rounded-md border border-white bg-white' />
+            <NavLink to='/' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Dashboard</NavLink>
+          </div>
+          <div className='flex items-center gap-3'>
+            <img src={analyze} alt="" className='size-7 bg-[#0D0D1C] rounded-md border border-white bg-white' />
+            <NavLink to='/Analytics' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Analytics</NavLink>
+          </div>
+          <div className='flex items-center gap-3'>
+            <img src={card} alt="" className='size-7 rounded-md border border-white bg-white' />
+            <NavLink to='/PaymentT' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Cards</NavLink>
+          </div>
+          <div>
+            
+          </div>
+          <div>
+            <h5 className='text-[#B8B8B8] text-xs tracking-wider font-semibold mb-5 pt-4'>FINANCE</h5>
+            <div className='flex items-center gap-3'>
+              <img src={darrow} alt="" className='bg-[#0D0D1C] bg-white size-7 rounded-md border border-white' />
+              <NavLink to='/Actions' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Transactions</NavLink>
+              <span className='ml-5 inline-flex items-center justify-center bg-[#FF486B] text-white text-xs font-medium px-2.5 py-0.5 rounded-full'>
+                0
+              </span>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* MAIN AREA (STARTS RIGHT AT THE SIDEBAR'S EDGE) */}
+      <div className='ml-[250px]'>
+        {/* TOP NAVIGATION BAR */}
+        
+        <Dashboard/>
+
+        {/* PAGE CONTENT */}
+        <main className='p-5'>
+          <Routes>
+            <Route path="/" element={<><Week {...dataByPeriod.week}/> <DashboardPage/> </> }/>
+            <Route path="/week" element={<><Week {...dataByPeriod.week}/> <DashboardPage/> </> }/>
+            <Route path="/OneMonth" element={<><OneMonth {...dataByPeriod.week}/> <DashboardPage/> </> } />
+            <Route path="/ThreeMonth" element={<><ThreeMonth {...dataByPeriod.week}/> <DashboardPage/> </> } />
+            <Route path="/OneYear" element={<><OneYear {...dataByPeriod.week}/> <DashboardPage/> </> } />
+            <Route path="/Analytics" element={<Analytics />} />
+            <Route path="/PaymentT" element={<PaymentT />} />
+            <Route path="/Actions" element={<Actions />} />
+            <Route path="/Search" element={<Search />} />
+            <Route path="/Profile" element={<Profile />} />
+            <Route path="/Notifications" element={<Notifications />} />
+          </Routes>
           
 
 
