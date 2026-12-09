@@ -227,23 +227,6 @@ Plaid does **not** support Asian bank connections. Use regional providers instea
 
 ---
 
-## 🤝 Contributing
-
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Commit your changes (`git commit -m 'Add my feature'`)
-4. Push and open a Pull Request
-
-Please keep new pages consistent with the existing dark theme and card patterns.
-
----
-
-## 📄 License
-
-MIT — see `LICENSE` for details.
-
----
-
 ## 🙏 Acknowledgements
 
 - Icons and images from the project's `Images/` folder

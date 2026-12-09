@@ -37,6 +37,8 @@ import Actions from './pages/Transactions.jsx';
 import Profile from './pages/Profile.jsx';
 import Search from './pages/Search.jsx';
 import Notifications from './pages/Notifications.jsx';
+import Login from './pages/Login.jsx';
+import Signup from './pages/Signup.jsx';
 
 const transactions = [
   {
@@ -114,26 +116,6 @@ const dataByPeriod = {
     savingstarget: "50",
   },
 };
-function Dashboard(){
-  return(<>
-  <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800'>
-          <div>
-            <h3 className='text-white font-bold'>Good morning, User</h3>
-          </div>
-          <div className='flex items-center gap-4 ml-150 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
-            <NavLink to="/" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1W</NavLink>
-            <NavLink to="/Onemonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1M</NavLink>
-            <NavLink to="/ThreeMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>3M</NavLink>
-            <NavLink to="/OneYear" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1Y</NavLink>
-          </div>
-          <div className='flex items-center gap-4'>
-            <Link to='Search'> <img src={searchicon} alt="Search " className='size-8 bg-[#111124] rounded-xl' /></Link>
-           <Link to='Notifications'>  <img src={noti} alt="Notifications" className='size-8 bg-[#111124] rounded-xl' /></Link>
-            <Link to='Profile'><img src={prof} alt="Profile" className='size-10 bg-[#111124] rounded-full' /></Link>
-          </div>
-        </header>
-  </>);
-}
 
 function DashboardPage(){
   return(<>
@@ -278,22 +260,40 @@ function App() {
       <div className='ml-[250px]'>
         {/* TOP NAVIGATION BAR */}
         
-        <Dashboard/>
+        <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800'>
+          <div>
+            <h3 className='text-white font-bold'>Good morning, User</h3>
+          </div>
+          <div className='flex items-center gap-5 ml-140 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
+            <NavLink to="/" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1W</NavLink>
+            <NavLink to="/OneMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1M</NavLink>
+            <NavLink to="/ThreeMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>3M</NavLink>
+            <NavLink to="/OneYear" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1Y</NavLink>
+          </div>
+          <div className='flex items-center gap-4'>
+            <Link to='Search'> <img src={searchicon} alt="Search " className='size-8 bg-[#111124] rounded-xl' /></Link>
+            <Link to='Notifications'>  <img src={noti} alt="Notifications" className='size-8 bg-[#111124] rounded-xl' /></Link>
+            <Link to='Profile'><img src={prof} alt="Profile" className='size-10 bg-[#111124] rounded-full' /></Link>
+            <Link to='/Login' className="bg-[#34d399] text-[#07070F] font-bold text-sm px-4 py-2 rounded-xl hover:bg-[#2bc48a]">Log in</Link>
+          </div>
+        </header>
 
         {/* PAGE CONTENT */}
         <main className='p-5'>
           <Routes>
             <Route path="/" element={<><Week {...dataByPeriod.week}/> <DashboardPage/> </> }/>
-            <Route path="/week" element={<><Week {...dataByPeriod.week}/> <DashboardPage/> </> }/>
-            <Route path="/OneMonth" element={<><OneMonth {...dataByPeriod.week}/> <DashboardPage/> </> } />
-            <Route path="/ThreeMonth" element={<><ThreeMonth {...dataByPeriod.week}/> <DashboardPage/> </> } />
-            <Route path="/OneYear" element={<><OneYear {...dataByPeriod.week}/> <DashboardPage/> </> } />
+            <Route path="/Week" element={<><Week {...dataByPeriod.week}/> <DashboardPage/> </> }/>
+            <Route path="/OneMonth" element={<><OneMonth {...dataByPeriod.onemonth}/> <DashboardPage/> </> } />
+            <Route path="/ThreeMonth" element={<><ThreeMonth {...dataByPeriod.threemonth}/> <DashboardPage/> </> } />
+            <Route path="/OneYear" element={<><OneYear {...dataByPeriod.oneyear}/> <DashboardPage/> </> } />
             <Route path="/Analytics" element={<Analytics />} />
             <Route path="/PaymentT" element={<PaymentT />} />
             <Route path="/Actions" element={<Actions />} />
             <Route path="/Search" element={<Search />} />
             <Route path="/Profile" element={<Profile />} />
             <Route path="/Notifications" element={<Notifications />} />
+            <Route path="/Login" element={<Login/>}/>
+            <Route path="/Signup" element={<Signup />} />
           </Routes>
           
 
