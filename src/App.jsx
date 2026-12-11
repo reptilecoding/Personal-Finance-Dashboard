@@ -3,7 +3,9 @@ import {
   Link,
   NavLink,
   Routes,
-  Route
+  Route,
+  useNavigate,
+  useLocation 
 } from "react-router";
 import searchicon from './Images/search.png';
 import noti from './Images/images.png';
@@ -11,7 +13,7 @@ import vault from './Images/money.png';
 import dash from './Images/menu.png';
 import analyze from './Images/analytics.png';
 import card from './Images/credit-card.png';
-import darrow from './Images/double-arrow-vertical-symbol.png';
+import darrow from './Images/receipt.png';
 import prof from './Images/profile.png'
 import appstore from './Images/app.png'
 import spotify from './Images/spotify.png'
@@ -39,6 +41,16 @@ import Search from './pages/Search.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
+import PatternWaves from './components/Backgound.jsx';
+import StrokeText from './components/StrokeText.jsx';
+
+
+const navClass = ({ isActive }) =>
+  `px-4 py-1 rounded-lg font-semibold transition-colors duration-300 ease-out ${
+    isActive
+      ? 'bg-[#34d399] text-black font-bold'
+      : 'text-[#B8B8B8] hover:text-black hover:bg-[#34d399]'
+  }`;
 
 const transactions = [
   {
@@ -116,6 +128,31 @@ const dataByPeriod = {
     savingstarget: "50",
   },
 };
+
+function DashTop(){
+  return(<>
+  <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800 '>
+          <div>
+            <h3 className='text-white font-bold'>Good morning, User</h3>
+          </div>
+          <div className='flex items-center gap-5 ml-140 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
+           
+            <NavLink to="/" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg " : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1W</NavLink>
+            <NavLink to="/OneMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1M</NavLink>
+            <NavLink to="/ThreeMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>3M</NavLink>
+            <NavLink to="/OneYear" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1Y</NavLink>
+            
+          </div>
+          <div className='flex items-center gap-4'>
+            <Link to='Search'> <img src={searchicon} alt="Search " className='size-8 bg-[#111124] rounded-xl' /></Link>
+            <Link to='Notifications'>  <img src={noti} alt="Notifications" className='size-8 bg-[#111124] rounded-xl' /></Link>
+            <Link to='Profile'><img src={prof} alt="Profile" className='size-10 bg-[#111124] rounded-full' /></Link>
+            <Link to='/Login' className="bg-[#34d399] text-[#07070F] font-bold text-sm px-4 py-2 rounded-xl hover:bg-[#2bc48a]">Log in</Link>
+          </div>
+        </header>
+  </>);
+}
+
 
 function DashboardPage(){
   return(<>
@@ -218,27 +255,76 @@ function DashboardPage(){
 
 function App() {
   return (
-    <div className='min-h-screen bg-gray-950'>
+    <div className='min-h-screen bg-gray-950 isolate'>
+      {/* FULL-PAGE BACKGROUND */}
+      <div className='fixed inset-0 -z-10 pointer-events-none'>
+       <PatternWaves
+    preset="silk"
+    color="#0bda0e"
+    backgroundColor="#120f17"
+    fade="edges"
+    interactive
+    cursorSize={50}
+    cursorStrength={0.6}
+    pattern="dot"
+    wave="silk"
+    spacing={9}
+    markSize={0.95}
+    depth={0.95}
+    light={0}
+    shine={0.8}
+    contrast={1.2}
+    speed={1.35}
+    scale={1}
+    direction={20}
+    opacity={1}
+    fadeSize={0.5}
+    characters=".:-=+*#%@"
+    intro
+    paused={false}/>
+      </div>
+      
       {/* FIXED SIDEBAR */}
-      <nav className='fixed top-0 left-0 h-[375px] w-[250px] bg-[#0D0D1C] overflow-y-auto'>
+      <nav className='fixed top-0 left-0 h-[425px] w-[260px] bg-[#0D0D1C] overflow-y-auto'>
         <div className='p-7 flex items-center gap-2'>
           <Link to='/'><img src={vault} alt="Vault" className='size-12 bg-[#0D0D1C]' /></Link>
-          <h1 className='text-white font-bold text-xl'>Vault</h1>
+          <h1 className='text-white font-bold text-xl'><StrokeText
+            text="Vault"
+            strokeColor="#A78BFA"
+            strokeStyle="solid"
+            strokeWidth={0.4}
+            dashLength={10}
+            drawDuration={3.6}
+            fillDelay={0.2}
+            stagger={0.05}
+            ease="power2.out"
+            trigger="mount"
+            fillMode="wipe"
+            wipeFrom="left"
+            fontSize={35}
+            fontWeight={800}
+            letterSpacing={2}
+            marching={false}
+            hoverRedraw
+            shadow={false}
+            fontFamily="inherit"
+            reverse={false}
+          /></h1>
         </div>
 
         <div className='flex flex-col gap-4 pl-7'>
           <h2 className='text-[#B8B8B8] text-xs font-semibold tracking-wider mb-1 pl-2'>OVERVIEW</h2>
           <div className='flex items-center gap-3'>
             <img src={dash} alt="" className='size-7 bg-[#0D0D1C] rounded-md border border-white bg-white' />
-            <NavLink to='/' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Dashboard</NavLink>
+            <NavLink to='/' className={navClass}>Dashboard</NavLink>
           </div>
           <div className='flex items-center gap-3'>
             <img src={analyze} alt="" className='size-7 bg-[#0D0D1C] rounded-md border border-white bg-white' />
-            <NavLink to='/Analytics' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Analytics</NavLink>
+            <NavLink to='/Analytics' className={navClass}>Analytics</NavLink>
           </div>
           <div className='flex items-center gap-3'>
             <img src={card} alt="" className='size-7 rounded-md border border-white bg-white' />
-            <NavLink to='/PaymentT' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Cards</NavLink>
+            <NavLink to='/PaymentT' className={navClass}>Cards</NavLink>
           </div>
           <div>
             
@@ -247,7 +333,7 @@ function App() {
             <h5 className='text-[#B8B8B8] text-xs tracking-wider font-semibold mb-5 pt-4'>FINANCE</h5>
             <div className='flex items-center gap-3'>
               <img src={darrow} alt="" className='bg-[#0D0D1C] bg-white size-7 rounded-md border border-white' />
-              <NavLink to='/Actions' className={({isActive}) => isActive ? 'text-white' : 'text-[#B8B8B8]'}>Transactions</NavLink>
+              <NavLink to='/Actions' className={navClass}>Transactions</NavLink>
               <span className='ml-5 inline-flex items-center justify-center bg-[#FF486B] text-white text-xs font-medium px-2.5 py-0.5 rounded-full'>
                 0
               </span>
@@ -259,25 +345,9 @@ function App() {
       {/* MAIN AREA (STARTS RIGHT AT THE SIDEBAR'S EDGE) */}
       <div className='ml-[250px]'>
         {/* TOP NAVIGATION BAR */}
-        
-        <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800'>
-          <div>
-            <h3 className='text-white font-bold'>Good morning, User</h3>
-          </div>
-          <div className='flex items-center gap-5 ml-140 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
-            <NavLink to="/" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1W</NavLink>
-            <NavLink to="/OneMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1M</NavLink>
-            <NavLink to="/ThreeMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>3M</NavLink>
-            <NavLink to="/OneYear" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-3 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1Y</NavLink>
-          </div>
-          <div className='flex items-center gap-4'>
-            <Link to='Search'> <img src={searchicon} alt="Search " className='size-8 bg-[#111124] rounded-xl' /></Link>
-            <Link to='Notifications'>  <img src={noti} alt="Notifications" className='size-8 bg-[#111124] rounded-xl' /></Link>
-            <Link to='Profile'><img src={prof} alt="Profile" className='size-10 bg-[#111124] rounded-full' /></Link>
-            <Link to='/Login' className="bg-[#34d399] text-[#07070F] font-bold text-sm px-4 py-2 rounded-xl hover:bg-[#2bc48a]">Log in</Link>
-          </div>
-        </header>
 
+        <DashTop/>
+      
         {/* PAGE CONTENT */}
         <main className='p-5'>
           <Routes>
@@ -296,7 +366,7 @@ function App() {
             <Route path="/Signup" element={<Signup />} />
           </Routes>
           
-
+          
 
         </main>
       </div>
