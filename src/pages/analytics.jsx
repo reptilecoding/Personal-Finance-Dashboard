@@ -252,22 +252,22 @@ function Analytics() {
             <h4 className="text-white font-bold text-xl">Spending Insights</h4>
             <p className="text-[#B8B8B8] text-sm mb-5">Automated observations from your activity</p>
 
-            <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-[#111124] border-l-4 border-[#34d399]">
+            <div className="space-y-3 ">
+              <div className="p-4 rounded-xl bg-[#111124] border-l-4 border-[#34d399] hover:bg-[#a63d40] transition-colors duration-300 ease-out">
                 <p className="text-white font-semibold text-sm">Strong Savings Momentum</p>
                 <p className="text-[#B8B8B8] text-xs mt-1">
                   Your January savings rate hit <span className="text-[#34d399] font-bold">53%</span>, beating your 50% target for the first time in 4 months.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#111124] border-l-4 border-[#3b82f6]">
+              <div className="p-4 rounded-xl bg-[#111124] border-l-4 border-[#3b82f6] hover:bg-[#a63d40] transition-colors duration-300 ease-out">
                 <p className="text-white font-semibold text-sm">Grocery Spend Down 8.4%</p>
                 <p className="text-[#B8B8B8] text-xs mt-1">
                   You spent $62 less on Food & Groceries compared to December while maintaining the same transaction count.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#111124] border-l-4 border-[#f59e0b]">
+              <div className="p-4 rounded-xl bg-[#111124] border-l-4 border-[#f59e0b] hover:bg-[#a63d40] transition-colors duration-300 ease-out">
                 <p className="text-white font-semibold text-sm">Subscription Creep Alert</p>
                 <p className="text-[#B8B8B8] text-xs mt-1">
                   Entertainment & Subscriptions rose 12% over the last 60 days. Review unused recurring plans.

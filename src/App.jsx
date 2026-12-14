@@ -43,6 +43,8 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import PatternWaves from './components/Backgound.jsx';
 import StrokeText from './components/StrokeText.jsx';
+import View from './pages/viewall.jsx';
+import AddGoals from './components/AddGoals.jsx';
 
 
 const navClass = ({ isActive }) =>
@@ -51,6 +53,13 @@ const navClass = ({ isActive }) =>
       ? 'bg-[#34d399] text-black font-bold'
       : 'text-[#B8B8B8] hover:text-black hover:bg-[#34d399]'
   }`;
+const headClass = ({isActive}) =>
+  `px-4 py-1.5 rounded-lg transition-colors duration-300 ease-out ${
+    isActive
+    ? 'bg-[#2B2B45] text-white px-4 py-1.5 rounded-lg '
+    : 'text-[#B8B8B8] hover:text-white hover:bg-[#2B2B45] '
+  }`
+  
 
 const transactions = [
   {
@@ -135,12 +144,12 @@ function DashTop(){
           <div>
             <h3 className='text-white font-bold'>Good morning, User</h3>
           </div>
-          <div className='flex items-center gap-5 ml-140 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
+          <div className='flex items-center gap-5 ml-130 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
            
-            <NavLink to="/" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg " : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1W</NavLink>
-            <NavLink to="/OneMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1M</NavLink>
-            <NavLink to="/ThreeMonth" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>3M</NavLink>
-            <NavLink to="/OneYear" className={({ isActive }) => isActive ? "bg-[#1F1F33] text-white px-4 py-1.5 rounded-lg" : "text-[#B8B8B8] px-3 py-1.5 rounded-lg hover:text-white"}>1Y</NavLink>
+            <NavLink to="/" className={headClass}>1W</NavLink>
+            <NavLink to="/OneMonth" className={headClass}>1M</NavLink>
+            <NavLink to="/ThreeMonth" className={headClass}>3M</NavLink>
+            <NavLink to="/OneYear" className={headClass}>1Y</NavLink>
             
           </div>
           <div className='flex items-center gap-4'>
@@ -184,7 +193,7 @@ function DashboardPage(){
       <h3 className='pt-4 text-white font-bold tracking-wider text-xl'>Recent Transactions</h3>
       <span className='pt-4 text-[#B8B8B8] text-md'>Last 4 operations</span>
     </div>
-    <button className='text-[#34d399] font-bold cursor-pointer'>View all</button>
+    <NavLink to="/View" className='text-[#34d399] font-bold cursor-pointer'>View all</NavLink>
   </div>
 
   <div>
@@ -206,7 +215,7 @@ function DashboardPage(){
       <h3 className='pt-4 text-white font-bold tracking-wider text-xl'>Savings Goals</h3>
       <span className='pt-4 text-[#B8B8B8] text-md'>4 active goals</span>
     </div>
-    <button className='text-[#34d399] font-bold cursor-pointer'>+Add goal</button>
+    <NavLink to="/AddGoals" className='text-[#34d399] font-bold cursor-pointer'>+Add goal</NavLink>
   </div>
 
            <div className='mt-6 flex flex-col gap-5'>
@@ -294,7 +303,7 @@ function App() {
             strokeStyle="solid"
             strokeWidth={0.4}
             dashLength={10}
-            drawDuration={3.6}
+            drawDuration={2.6}
             fillDelay={0.2}
             stagger={0.05}
             ease="power2.out"
@@ -364,6 +373,8 @@ function App() {
             <Route path="/Notifications" element={<Notifications />} />
             <Route path="/Login" element={<Login/>}/>
             <Route path="/Signup" element={<Signup />} />
+            <Route path="/View" element={<View />}/>
+            <Route path="/AddGoals" element={<AddGoals/>}/>
           </Routes>
           
           
