@@ -105,6 +105,7 @@ function AddGoals() {
           <button
             type='submit'
             className='bg-[#34d399] text-[#07070F] font-bold px-4 py-2 rounded-lg hover:bg-[#2bc48a]'
+            onClick={() => navigate(-1)}
           >
             Add goal
           </button>

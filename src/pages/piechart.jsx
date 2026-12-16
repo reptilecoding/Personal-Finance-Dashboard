@@ -1,10 +1,10 @@
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const data = [
-  { name: 'Housing', value: 400 },
-  { name: 'Food & Dining', value: 300 },
-  { name: 'Transport', value: 150 },
-  { name: 'Entertainment', value: 150 },
+  { name: 'Housing',         value: 2800 },
+  { name: 'Food & Dining',   value: 1650 },
+  { name: 'Transport',       value: 1050 },
+  { name: 'Entertainment',   value: 1340 },
 ];
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#6b50c2'];

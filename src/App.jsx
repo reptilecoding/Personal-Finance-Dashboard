@@ -45,6 +45,7 @@ import PatternWaves from './components/Backgound.jsx';
 import StrokeText from './components/StrokeText.jsx';
 import View from './pages/viewall.jsx';
 import AddGoals from './components/AddGoals.jsx';
+import AddAccount from './components/AddAccount.jsx';
 
 
 const navClass = ({ isActive }) =>
@@ -62,8 +63,8 @@ const headClass = ({isActive}) =>
   
 
 const transactions = [
-  {
-    icon: appstore,
+    {
+    icon: bakery,
     title: "Whole Foods Market",
     time: "Today 10:42 AM",
     money: "-$86.40",
@@ -73,7 +74,7 @@ const transactions = [
     icon: card,
     title: "Salary Deposit",
     time: "Jan 29, 8:00 AM",
-    money: "+$5,900",
+    money: "+$7,838.00",
     color: "#34d399", // green — income
   },
   {
@@ -92,15 +93,15 @@ const transactions = [
   },
 ];
 const dataByPeriod = {
-  week: {
-    netm: "8,429",
+    week: {
+    netm: "3,910",
     netsub: "1.2",
-    monthm: "3,900",
-    monthsub: "420",
-    totalm: "3,210",
-    totalsub: "4.2",
-    savingsm: "53",
-    savingssub: "3",
+    monthm: "1,575",
+    monthsub: "85",
+    totalm: "740",
+    totalsub: "1.8",
+    savingsm: "52",
+    savingssub: "2",
     savingstarget: "50",
   },
   onemonth: {
@@ -111,29 +112,29 @@ const dataByPeriod = {
     totalm: "3,210",
     totalsub: "2.8",
     savingsm: "53",
-    savingssub: "5",
+    savingssub: "3",
     savingstarget: "50",
   },
   threemonth: {
-    netm: "81,500",
+    netm: "50,950",
     netsub: "3.4",
-    monthm: "19,200",
+    monthm: "20,520",
     monthsub: "980",
-    totalm: "9,800",
-    totalsub: "6.1",
-    savingsm: "49",
-    savingssub: "4",
+    totalm: "9,630",
+    totalsub: "5.1",
+    savingsm: "51",
+    savingssub: "1",
     savingstarget: "50",
   },
   oneyear: {
-    netm: "76,000",
+    netm: "203,800",
     netsub: "8.7",
-    monthm: "78,000",
+    monthm: "82,080",
     monthsub: "5,200",
-    totalm: "41,000",
-    totalsub: "9.3",
-    savingsm: "47",
-    savingssub: "2",
+    totalm: "38,520",
+    totalsub: "7.4",
+    savingsm: "49",
+    savingssub: "-1",
     savingstarget: "50",
   },
 };
@@ -142,7 +143,7 @@ function DashTop(){
   return(<>
   <header className='bg-[#07070F] h-20 px-8 flex items-center justify-between border-b border-gray-800 '>
           <div>
-            <h3 className='text-white font-bold'>Good morning, User</h3>
+            <h3 className='text-white font-bold'>Good morning, Alex</h3>
           </div>
           <div className='flex items-center gap-5 ml-130 bg-[#111124] h-10 w-fit rounded-xl text-sm font-bold'>
            
@@ -169,7 +170,7 @@ function DashboardPage(){
             <div className='bg-[#0D0D1C] w-[900px] h-[400px]  rounded-xl'>
               <div >
               <h5 className='text-white font-bold pl-5 pt-5 text-xl'>Cash Flow Overview</h5>
-              <h5 className='text-[#B8B8B8] pl-5 text-sm'>Income vs Expenses - last 6 months</h5>
+              <h5 className='text-[#B8B8B8] pl-5 text-sm'>Income vs Expenses - last 5 months</h5>
             </div>
             <div>
               <Chart />
@@ -218,46 +219,46 @@ function DashboardPage(){
     <NavLink to="/AddGoals" className='text-[#34d399] font-bold cursor-pointer'>+Add goal</NavLink>
   </div>
 
-           <div className='mt-6 flex flex-col gap-5'>
-    <SavingsGoal
-      color="#34d399"
-      icon="🏠"
-      title="New Apartment"
-      saved="400"
-      target="25,000"
-      percent={72}
-      eta="Est. June 2025"
-    />
-    <SavingsGoal
-      color="#3b82f6"
-      icon="✈️"
-      title="Japan Trip"
-      saved="200"
-      target="8,000"
-      percent={53}
-      eta="Est. August 2025"
-    />
-    <SavingsGoal
-      color="#a855f7"
-      icon="📊"
-      title="Investment Fund"
-      saved="900"
-      target="20,000"
-      percent={45}
-      eta="Est. Dec 2025"
-    />
-    <SavingsGoal
-      color="#f59e0b"
-      icon="🚗"
-      title="New Car"
-      saved="100"
-      target="15,000"
-      percent={8}
-      eta="Est. Mar 2026"
-    />
-          </div>
-          </div>
-         </div>
+  <div className='mt-6 flex flex-col gap-5'>
+      <SavingsGoal
+    color="#34d399"
+    icon="🏠"
+    title="New Apartment"
+    saved="18,000"
+    target="25,000"
+    percent={72}
+    eta="Est. July 2025"
+  />
+  <SavingsGoal
+    color="#3b82f6"
+    icon="✈️"
+    title="Japan Trip"
+    saved="4,240"
+    target="8,000"
+    percent={53}
+    eta="Est. July 2025"
+  />
+  <SavingsGoal
+    color="#a855f7"
+    icon="📊"
+    title="Investment Fund"
+    saved="9,000"
+    target="20,000"
+    percent={45}
+    eta="Est. Jan 2026"
+  />
+  <SavingsGoal
+    color="#f59e0b"
+    icon="🚗"
+    title="New Car"
+    saved="1,200"
+    target="15,000"
+    percent={8}
+    eta="Est. Oct 2027"
+  />
+   </div>
+  </div>
+ </div>
           
   </>);
 }
@@ -375,6 +376,7 @@ function App() {
             <Route path="/Signup" element={<Signup />} />
             <Route path="/View" element={<View />}/>
             <Route path="/AddGoals" element={<AddGoals/>}/>
+            <Route path="/AddAccount" element={<AddAccount />} />
           </Routes>
           
           

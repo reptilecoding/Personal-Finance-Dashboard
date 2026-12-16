@@ -3,42 +3,12 @@ import { CartesianGrid, Area, AreaChart, Legend, Line, LineChart, XAxis, YAxis }
 
 // #region Sample data
 const data = [
-  {
-    name: 'Aug',
-    inc: 300,
-    exp: 240,
-    amt: 2400,
-  },
-  {
-    name: 'Sep',
-    inc: 600,
-    exp: 450,
-    amt: 2400,
-  },
-  {
-    name: 'Oct',
-    inc: 750,
-    exp: 600,
-    amt: 2400,
-  },
-  {
-    name: 'Nov',
-    inc: 900,
-    exp: 790,
-    amt: 2400,
-  },
-  {
-    name: 'Dec',
-    inc: 1000,
-    exp: 890,
-    amt: 2400,
-  },
-  {
-    name: 'Jan',
-    inc: 1100,
-    exp: 1000,
-    amt: 2400,
-  },
+{ name: 'Aug', inc: 15200, exp: 6800, amt: 2000 },
+{ name: 'Sep', inc: 13850, exp: 7250, amt: 1800 },
+{ name: 'Oct', inc: 16100, exp: 7900, amt: 1700 },
+{ name: 'Nov', inc: 16400, exp: 8450, amt: 1500 },
+{ name: 'Dec', inc: 17200, exp: 10200, amt: 1100 }, // holiday spike
+{ name: 'Jan', inc: 16983, exp: 6840, amt: 1900 },  // matches your onemonth.netm / monthm
 ];
 
 // #endregion

@@ -10,11 +10,11 @@ const monthlyAnalytics = [
 ];
 
 const categoryBreakdown = [
-  { name: "Housing & Rent", amount: 1450, percent: 45, color: "#34d399", change: "+0.0%" },
-  { name: "Food & Groceries", amount: 680, percent: 21, color: "#3b82f6", change: "-8.4%" },
-  { name: "Transport & Fuel", amount: 420, percent: 13, color: "#a855f7", change: "-3.1%" },
-  { name: "Entertainment & Subs", amount: 360, percent: 11, color: "#f59e0b", change: "+12.0%" },
-  { name: "Shopping & Other", amount: 300, percent: 10, color: "#f43f5e", change: "-5.2%" },
+  { name: "Housing & Rent", amount: 2800, percent: 45, color: "#34d399", change: "+0.0%" },
+  { name: "Food & Groceries", amount: 1650, percent: 21, color: "#3b82f6", change: "-8.4%" },
+  { name: "Transport & Fuel", amount: 1050, percent: 13, color: "#a855f7", change: "-3.1%" },
+  { name: "Entertainment & Subs", amount: 1340, percent: 11, color: "#f59e0b", change: "+12.0%" },
+  { name: "Shopping & Other", amount: 3000, percent: 10, color: "#f43f5e", change: "-5.2%" },
 ];
 
 const recurringBills = [
@@ -80,7 +80,7 @@ function Analytics() {
               +6.4%
             </span>
           </div>
-          <p className="text-[#B8B8B8] text-xs mt-2">Last 6 months average</p>
+          <p className="text-[#B8B8B8] text-xs mt-2">Last 5 months average</p>
         </div>
 
         <div className="bg-[#0D0D1C] p-5 rounded-xl border border-gray-800/60">

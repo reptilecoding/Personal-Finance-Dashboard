@@ -5,13 +5,24 @@ import bank from '../Images/bank.png';
 import appstore from '../Images/app.png';
 import spotify from '../Images/spotify.png';
 import gas from '../Images/gas-pump.png';
+import View from '../pages/viewall.jsx';
+import {
+  Link,
+  NavLink,
+  Routes,
+  Route,
+  useNavigate,
+  useLocation 
+} from "react-router";
+
+
 
 const user = {
   name: "Alex Morgan",
   email: "alex.morgan@vault.app",
   phone: "+1 (555) 018-4420",
-  location: "San Francisco, CA",
-  joined: "March 2023",
+  location: "San Francisco, CA, USA",
+  joined: "March 2019",
   plan: "Premium",
   avatar: prof,
 };
@@ -105,9 +116,7 @@ function Profile() {
             </p>
           </div>
         </div>
-        <button className="text-[#34d399] font-bold text-sm cursor-pointer hover:underline">
-          Edit profile
-        </button>
+      
       </div>
 
       {/* ── Stat cards ── */}
@@ -141,7 +150,7 @@ function Profile() {
           <div className="bg-[#0D0D1C] rounded-xl p-4 flex-1">
             <div className="flex items-center justify-between px-1 mb-2">
               <h5 className="text-white font-bold">Linked Accounts</h5>
-              <button className="text-[#34d399] text-sm font-bold cursor-pointer">+ Add</button>
+              <Link to="/AddAccount" className="text-[#34d399] text-sm font-bold cursor-pointer hover:underline">+ Add</Link>
             </div>
             <div className="flex flex-col gap-1">
               {linkedAccounts.map((a, i) => (
@@ -154,7 +163,7 @@ function Profile() {
           <div className="bg-[#0D0D1C] rounded-xl p-4 flex-1">
             <div className="flex items-center justify-between px-1 mb-2">
               <h5 className="text-white font-bold">Recent Activity</h5>
-              <button className="text-[#34d399] text-sm font-bold cursor-pointer">View all</button>
+              <Link to="/View" className="text-[#34d399] text-sm font-bold cursor-pointer hover:underline">View all</Link>
             </div>
             <div className="flex flex-col gap-1">
               {recentActivity.map((a, i) => (
@@ -219,6 +228,7 @@ function Profile() {
           </div>
         </div>
       )}
+      
     </div>
   );
 }
